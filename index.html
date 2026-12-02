@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTS FPS - Mobile Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">GTS</div>
+        <div>
+          <h2>GTS FPS</h2>
+          <small>MOBILE CENTER</small>
+        </div>
+      </div>
+
+      <div class="menu-label">MENU PRINCIPAL</div>
+      <nav class="menu">
+        <button class="active" onclick="showPage('home',this)">Início</button>
+        <button onclick="showPage('boost',this)">Game Boost</button>
+        <button onclick="showPage('sensi',this)">Sensibilidade</button>
+        <button onclick="showPage('visual',this)">Configuração visual</button>
+        <button onclick="showPage('games',this)">Jogos</button>
+        <button onclick="showPage('device',this)">Meu celular</button>
+        <button onclick="showPage('battery',this)">Bateria</button>
+        <button onclick="showPage('updates',this)">Atualizações</button>
+      </nav>
+
+      <div class="menu-bottom">
+        <div class="menu-label">ADMINISTRAÇÃO</div>
+        <button onclick="showPage('login',this)">Área ADM</button>
+        <div class="sidebar-footer">GTS FPS MOBILE<br>Versão 2.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" onclick="toggleMenu()">MENU</button>
+        <div>
+          <span class="status-dot"></span>
+          <span class="top-status">PAINEL ONLINE</span>
+        </div>
+        <div class="top-version">GTS FPS / V2.0</div>
+      </header>
+
+      <section id="home" class="page active-page">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="eyebrow">MOBILE PERFORMANCE CENTER</span>
+            <h1>SEU JOGO.<br><span>SEU DESEMPENHO.</span></h1>
+            <p>Ferramentas e recomendações para configurar seu celular e melhorar sua experiência nos jogos.</p>
+            <button class="primary" onclick="showPage('boost')">ACESSAR GAME BOOST</button>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-logo">GTS</div>
+            <div class="hero-caption">FPS SYSTEM</div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">CENTRAL DE CONTROLE</span><h2>Seu painel</h2></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>DISPOSITIVO</span><strong id="home-device">Detectando</strong><small>Informações do navegador</small></div>
+          <div class="stat-card"><span>MEMÓRIA</span><strong id="home-memory">Indisponível</strong><small>Quando suportado</small></div>
+          <div class="stat-card"><span>PLATAFORMA</span><strong id="home-platform">Mobile / Web</strong><small>Ambiente detectado</small></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">RECURSOS</span><h2>Explore o GTS FPS</h2></div></div>
+        <div class="feature-grid">
+          <article class="feature-card" onclick="showPage('boost')"><span>01</span><h3>Game Boost</h3><p>Checklist para preparar seu celular antes de jogar.</p></article>
+          <article class="feature-card" onclick="showPage('sensi')"><span>02</span><h3>Sensibilidade</h3><p>Monte e salve seus próprios perfis de configuração.</p></article>
+          <article class="feature-card" onclick="showPage('visual')"><span>03</span><h3>Visual</h3><p>Explore recomendações de imagem e tela.</p></article>
+          <article class="feature-card" onclick="showPage('games')"><span>04</span><h3>Jogos</h3><p>Consulte dicas para diferentes jogos.</p></article>
+        </div>
+      </section>
+
+      <section id="boost" class="page">
+        <div class="page-title"><span class="eyebrow">OTIMIZAÇÃO</span><h1>GAME BOOST</h1><p>Prepare seu aparelho para uma sessão de jogo.</p></div>
+        <div class="panel">
+          <h2>Checklist de desempenho</h2>
+          <p class="muted">Marque as tarefas que você já realizou.</p>
+          <div class="checklist">
+            <label><input type="checkbox"> Fechar aplicativos que não estão sendo usados</label>
+            <label><input type="checkbox"> Ativar o modo de desempenho, se disponível</label>
+            <label><input type="checkbox"> Verificar espaço livre no armazenamento</label>
+            <label><input type="checkbox"> Desativar downloads durante a partida</label>
+            <label><input type="checkbox"> Usar uma conexão estável</label>
+            <label><input type="checkbox"> Reduzir gráficos se houver travamentos</label>
+            <label><input type="checkbox"> Manter o sistema atualizado</label>
+          </div>
+          <button class="primary" onclick="checkProgress()">VER MEU PROGRESSO</button>
+          <p id="progress-result" class="result-text">0 tarefas concluídas.</p>
+        </div>
+        <div class="notice">O GTS FPS não consegue alterar diretamente a memória, o processador ou as configurações internas dos jogos pelo navegador.</div>
+      </section>
+
+      <section id="sensi" class="page">
+        <div class="page-title"><span class="eyebrow">CONFIGURAÇÃO</span><h1>SENSIBILIDADE</h1><p>Crie seu perfil personalizado e salve suas configurações.</p></div>
+        <div class="panel">
+          <label class="field-label">Nome do perfil</label>
+          <input id="profile-name" class="field" placeholder="Ex: Minha configuração">
+          <div id="sliders"></div>
+          <button class="primary" onclick="saveProfile()">SALVAR PERFIL</button>
+          <div id="profile-result" class="result-text"></div>
+        </div>
+        <div class="panel">
+          <h2>Meus perfis</h2>
+          <div id="profile-list"></div>
+        </div>
+        <div class="notice">Os valores são sugestões armazenadas no painel. Eles não são aplicados automaticamente dentro do jogo.</div>
+      </section>
+
+      <section id="visual" class="page">
+        <div class="page-title"><span class="eyebrow">EXPERIÊNCIA VISUAL</span><h1>CONFIGURAÇÃO VISUAL</h1><p>Recomendações para ajustar a tela do seu aparelho.</p></div>
+        <div class="panel">
+          <h2>Preferências de visualização</h2>
+          <label class="field-label">Intensidade visual do painel</label>
+          <input type="range" min="50" max="150" value="100" id="visual-range">
+          <p id="visual-value" class="result-text">100%</p>
+          <label class="field-label">Tema</label>
+          <select class="field" id="visual-theme">
+            <option value="dark">Escuro</option>
+            <option value="contrast">Alto contraste</option>
+          </select>
+          <button class="primary" onclick="applyVisual()">APLICAR AO PAINEL</button>
+          <p class="muted">Este ajuste muda apenas a aparência deste site.</p>
+        </div>
+        <div class="panel">
+          <h2>Dicas para a tela do celular</h2>
+          <p>Confira as opções de taxa de atualização disponíveis no próprio aparelho. Use uma resolução e qualidade gráfica compatíveis com o desempenho do dispositivo.</p>
+        </div>
+      </section>
+
+      <section id="games" class="page">
+        <div class="page-title"><span class="eyebrow">CENTRAL GAMER</span><h1>JOGOS</h1><p>Consulte recomendações para cada experiência.</p></div>
+        <div class="game-grid">
+          <article class="game-card"><span>01 / MOBILE</span><h2>Free Fire</h2><p>Teste configurações gráficas equilibradas e sensibilidade gradualmente.</p></article>
+          <article class="game-card"><span>02 / MOBILE</span><h2>Roblox</h2><p>Reduza a qualidade gráfica quando houver quedas de desempenho.</p></article>
+          <article class="game-card"><span>03 / MOBILE</span><h2>Call of Duty</h2><p>Priorize uma taxa de quadros estável e ajuste os gráficos ao aparelho.</p></article>
+          <article class="game-card"><span>04 / MOBILE</span><h2>Outros jogos</h2><p>Feche tarefas desnecessárias e teste as opções disponíveis no jogo.</p></article>
+        </div>
+      </section>
+
+      <section id="device" class="page">
+        <div class="page-title"><span class="eyebrow">INFORMAÇÕES</span><h1>MEU CELULAR</h1><p>Dados que seu navegador permite consultar.</p></div>
+        <div class="panel device-info">
+          <div><span>NAVEGADOR</span><strong id="browser-info">-</strong></div>
+          <div><span>SISTEMA / PLATAFORMA</span><strong id="system-info">-</strong></div>
+          <div><span>RESOLUÇÃO DA TELA</span><strong id="screen-info">-</strong></div>
+          <div><span>NÚCLEOS INFORMADOS</span><strong id="cores-info">-</strong></div>
+          <div><span>MEMÓRIA ESTIMADA</span><strong id="memory-info">-</strong></div>
+        </div>
+        <div class="notice">Algumas informações são ocultadas pelo navegador. Os dados exibidos não são um diagnóstico completo do hardware.</div>
+      </section>
+
+      <section id="battery" class="page">
+        <div class="page-title"><span class="eyebrow">ENERGIA</span><h1>BATERIA</h1><p>Cuide da autonomia durante suas partidas.</p></div>
+        <div class="panel">
+          <h2>Perfis de uso</h2>
+          <div class="battery-options">
+            <button class="profile-option" onclick="batteryMode('economy')"><strong>Economia</strong><span>Prioriza menor consumo.</span></button>
+            <button class="profile-option" onclick="batteryMode('balanced')"><strong>Equilibrado</strong><span>Combina desempenho e autonomia.</span></button>
+            <button class="profile-option" onclick="batteryMode('performance')"><strong>Desempenho</strong><span>Recomenda configurações para jogar.</span></button>
+          </div>
+          <p id="battery-result" class="result-text">Selecione um perfil para consultar as recomendações.</p>
+        </div>
+      </section>
+
+      <section id="updates" class="page">
+        <div class="page-title"><span class="eyebrow">NOVIDADES DO SISTEMA</span><h1>ATUALIZAÇÕES</h1><p>Acompanhe as novidades publicadas pela administração.</p></div>
+        <div id="public-updates" class="updates-list"></div>
+      </section>
+
+      <section id="login" class="page">
+        <div class="page-title"><span class="eyebrow">ACESSO RESTRITO</span><h1>ÁREA ADM</h1><p>Somente administradores autorizados.</p></div>
+        <div class="login-card">
+          <div class="login-brand">GTS FPS</div>
+          <h2>LOGIN ADMINISTRADOR</h2>
+          <p>Digite sua senha para acessar o painel de gerenciamento.</p>
+          <input type="password" id="admin-password" class="field" placeholder="Senha administrativa">
+          <button class="primary full" onclick="adminLogin()">ENTRAR NO PAINEL</button>
+          <p id="login-message" class="result-text"></p>
+        </div>
+      </section>
+
+      <section id="admin" class="page">
+        <div class="page-title"><span class="eyebrow">GERENCIAMENTO</span><h1>PAINEL ADMINISTRATIVO</h1><p>Gerencie as novidades do GTS FPS.</p></div>
+        <div class="admin-bar">
+          <span>SESSÃO ADMINISTRATIVA</span>
+          <button class="small-button" onclick="adminLogout()">SAIR</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>PUBLICAÇÕES</span><strong id="admin-count">0</strong></div>
+          <div class="stat-card"><span>VERSÃO DO SITE</span><strong id="admin-version">2.0</strong></div>
+        </div>
+        <div class="panel">
+          <h2>Publicar atualização</h2>
+          <label class="field-label">Título</label>
+          <input id="update-title" class="field" placeholder="Nome da atualização">
+          <label class="field-label">Categoria</label>
+          <select id="update-category" class="field">
+            <option>Melhorias</option>
+            <option>Novos recursos</option>
+            <option>Correções</option>
+            <option>Informações</option>
+          </select>
+          <label class="field-label">Versão</label>
+          <input id="update-version" class="field" placeholder="Ex: 2.1">
+          <label class="field-label">Descrição</label>
+          <textarea id="update-description" class="field" rows="5" placeholder="Descreva o que mudou..."></textarea>
+          <button class="primary" onclick="publishUpdate()">PUBLICAR ATUALIZAÇÃO</button>
+          <p id="admin-message" class="result-text"></p>
+        </div>
+        <div class="panel">
+          <h2>Gerenciar publicações</h2>
+          <div id="admin-updates" class="updates-list"></div>
+        </div>
+      </section>
+
+      <footer>GTS FPS MOBILE — CENTRAL DE CONFIGURAÇÃO</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
